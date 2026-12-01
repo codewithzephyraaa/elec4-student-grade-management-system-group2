@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Add student · Student Grade Management System{% endblock %}
+
+{% block content %}
+<section class="welcome-row form-welcome">
+    <div>
+        <p class="eyebrow">STUDENT DIRECTORY</p>
+        <h1>Add a student</h1>
+        <p class="welcome-copy">Enter the student's name and scores for both assessments.</p>
+    </div>
+    <a class="button button-secondary" href="{{ url_for('index') }}"><span aria-hidden="true">←</span> Back to dashboard</a>
+</section>
+
+<section class="form-layout">
+    <div class="form-panel">
+        <div class="form-panel-heading">
+            <div class="form-heading-icon" aria-hidden="true">＋</div>
+            <div><h2>Student information</h2><p>All fields are required.</p></div>
+        </div>
+        <form method="post" action="{{ url_for('add_student') }}" class="student-form">
+            <div class="field-group">
+                <label for="student-id">Student ID</label>
+                <div class="readonly-field" id="student-id"><span aria-hidden="true">◇</span> Automatically assigned when saved</div>
+                <small>Each student receives a unique ID automatically.</small>
+            </div>
+            <div class="field-group">
+                <label for="name">Student full name <span class="required-mark">*</span></label>
+                <input id="name" name="name" type="text" placeholder="e.g. Alex Santos" value="{{ form_data.get('name', '') }}" maxlength="100" autocomplete="name" required>
+            </div>
+            <div class="scores-row">
+                <div class="field-group">
+                    <label for="assessment1">Assessment 1 <span class="required-mark">*</span></label>
+                    <div class="score-input"><input id="assessment1" name="assessment1" type="number" placeholder="0–100" min="0" max="100" step="any" value="{{ form_data.get('assessment1', '') }}" required><span>%</span></div>
+                </div>
+                <div class="field-group">
+                    <label for="assessment2">Assessment 2 <span class="required-mark">*</span></label>
+                    <div class="score-input"><input id="assessment2" name="assessment2" type="number" placeholder="0–100" min="0" max="100" step="any" value="{{ form_data.get('assessment2', '') }}" required><span>%</span></div>
+                </div>
+            </div>
+            <div class="form-actions">
+                <a class="button button-secondary" href="{{ url_for('index') }}">Cancel</a>
+                <button class="button button-primary" type="submit"><span aria-hidden="true">✓</span> Save student</button>
+            </div>
+        </form>
+    </div>
+    <aside class="grading-note">
+        <div class="note-icon" aria-hidden="true">i</div>
+        <h3>How grading works</h3>
+        <p>Both assessments have equal weight in the final grade.</p>
+        <div class="formula-box">(Assessment 1 + Assessment 2) ÷ 2</div>
+        <div class="note-divider"></div>
+        <div class="note-result"><span class="badge badge-pass"><span></span> PASS</span><span>75% and above</span></div>
+        <div class="note-result"><span class="badge badge-fail"><span></span> FAIL</span><span>Below 75%</span></div>
+    </aside>
+</section>
+{% endblock %}

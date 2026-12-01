@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A simple student grade management dashboard.">
+    <title>{% block title %}Student Grade Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="{{ url_for('index') }}" aria-label="Gradebook home">
+                <span class="brand-mark">G</span>
+                <span class="brand-copy"><strong>Gradebook</strong><small>ELEC 4 · CLASSROOM</small></span>
+            </a>
+            <div class="nav-label">WORKSPACE</div>
+            <nav class="sidebar-nav" aria-label="Main navigation">
+                <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">
+                    <span class="nav-icon" aria-hidden="true">▦</span> Dashboard
+                </a>
+                <a class="nav-link {% if request.endpoint == 'add_student' %}active{% endif %}" href="{{ url_for('add_student') }}">
+                    <span class="nav-icon" aria-hidden="true">＋</span> Add student
+                </a>
+            </nav>
+            <div class="sidebar-footer"><span class="status-dot"></span> Local gradebook</div>
+        </aside>
+
+        <main class="main-area">
+            <header class="topbar">
+                <div class="breadcrumb">ELEC 4 <span>/</span> Grade management</div>
+                <div class="topbar-tag">TERM PROJECT</div>
+            </header>
+            <section class="page-content">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="flash-stack" aria-live="polite">
+                            {% for category, message in messages %}
+                                <div class="alert alert-{{ category }}" role="status">
+                                    <span class="alert-symbol" aria-hidden="true">{% if category == 'success' %}✓{% else %}!{% endif %}</span>
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                {% block content %}{% endblock %}
+            </section>
+            <footer class="page-footer">Student Grade Management System <span>·</span> ELEC 4 Python Programming</footer>
+        </main>
+    </div>
+</body>
+</html>

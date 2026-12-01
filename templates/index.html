@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard · Student Grade Management System{% endblock %}
+
+{% block content %}
+<section class="welcome-row">
+    <div>
+        <p class="eyebrow">CLASS OVERVIEW</p>
+        <h1>Student dashboard</h1>
+        <p class="welcome-copy">Welcome back. Here is the latest snapshot of your class progress.</p>
+    </div>
+    <a class="button button-primary" href="{{ url_for('add_student') }}"><span aria-hidden="true">＋</span> Add student</a>
+</section>
+
+<section class="stats-grid" aria-label="Class statistics">
+    <article class="stat-card stat-blue">
+        <div class="stat-top"><span>Total students</span><span class="stat-icon" aria-hidden="true">♙</span></div>
+        <div class="stat-value">{{ total_students }}</div>
+        <div class="stat-note">Registered in this class</div>
+    </article>
+    <article class="stat-card stat-green">
+        <div class="stat-top"><span>Passed</span><span class="stat-icon" aria-hidden="true">✓</span></div>
+        <div class="stat-value">{{ passed_students }}</div>
+        <div class="stat-note">Average of 75 or higher</div>
+    </article>
+    <article class="stat-card stat-red">
+        <div class="stat-top"><span>Failed</span><span class="stat-icon" aria-hidden="true">!</span></div>
+        <div class="stat-value">{{ failed_students }}</div>
+        <div class="stat-note">Average below 75</div>
+    </article>
+    <article class="stat-card stat-teal">
+        <div class="stat-top"><span>Class average</span><span class="stat-icon" aria-hidden="true">↗</span></div>
+        <div class="stat-value">{{ "%.1f"|format(class_average) }}<small>%</small></div>
+        <div class="stat-note">Equal-weight assessment average</div>
+    </article>
+</section>
+
+<section class="records-section">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">STUDENT DIRECTORY</p>
+            <h2>Student records <span class="record-count">{{ total_students }}</span></h2>
+        </div>
+        <span class="threshold-note"><span class="threshold-line"></span> Passing score: 75%</span>
+    </div>
+
+    {% if students %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Student</th>
+                        <th scope="col">Assessment 1</th>
+                        <th scope="col">Assessment 2</th>
+                        <th scope="col">Final average</th>
+                        <th scope="col">Status</th>
+                        <th scope="col"><span class="visually-hidden">Action</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>
+                            <div class="student-cell">
+                                <span class="student-avatar">{{ student.name[0]|upper }}</span>
+                                <span class="student-detail"><strong>{{ student.name }}</strong><small>{{ student.student_id }}</small></span>
+                            </div>
+                        </td>
+                        <td>{{ "%.1f"|format(student.assessment1) }}%</td>
+                        <td>{{ "%.1f"|format(student.assessment2) }}%</td>
+                        <td><strong class="average-value">{{ "%.1f"|format(student.calculate_average()) }}%</strong></td>
+                        <td>
+                            {% if student.get_status() == "PASS" %}
+                                <span class="badge badge-pass"><span></span> PASS</span>
+                            {% else %}
+                                <span class="badge badge-fail"><span></span> FAIL</span>
+                            {% endif %}
+                        </td>
+                        <td class="action-cell">
+                            <form method="post" action="{{ url_for('delete_student', student_id=student.student_id) }}" onsubmit="return confirm('Delete {{ student.name|e }}\'s student record?');">
+                                <button class="icon-button" type="submit" aria-label="Delete {{ student.name }}" title="Delete student">⌫</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="table-footnote">Showing {{ total_students }} student{% if total_students != 1 %}s{% endif %} <span>·</span> Scores are out of 100</div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon" aria-hidden="true">▤</div>
+            <h3>No students yet</h3>
+            <p>Add your first student to start tracking class progress.</p>
+            <a class="button button-primary" href="{{ url_for('add_student') }}"><span aria-hidden="true">＋</span> Add first student</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
