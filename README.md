@@ -19,6 +19,7 @@ A beginner-friendly Flask application for recording two assessment scores per st
 | Zyron Manangan | Student and grade-book logic in `models.py` |
 | Jerwayne Domdom | Page templates in `templates/` and styling in `static/` |
 | Junell Manzon | Automated tests in `test_app.py` |
+| Edrian Baladad | Assisted with automated tests in `test_app.py` |
 | Cristalyn Casillan | Project documentation in `README.md` |
 
 ## Minimum Features
@@ -133,4 +134,5 @@ Never commit `.venv/`, `.env` files, secrets, or environment-specific credential
 - Zyron Manangan
 - Jerwayne Domdom
 - Junell Manzon
+- Edrian Baladad
 - Cristalyn Casillan
